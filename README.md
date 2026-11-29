@@ -19,7 +19,7 @@ When a model or AI SDK upgrades, teams accumulate two expensive problems:
 
 ## Quick Start (CLI)
 
-Requires Node.js 22.18+ (for running TypeScript directly) and Git.
+Requires Node.js 22.18 or later in the 22.x line, or Node.js 24 and later, plus Git.
 
 ```bash
 npm ci
