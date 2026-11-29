@@ -19,14 +19,14 @@ export interface EvidencePacket {
   omissions: string[];
   allowanceId: string | null;
 }
-export interface CollectedEvidence extends Omit<EvidencePacket, "sources"> {
+interface CollectedEvidence extends Omit<EvidencePacket, "sources"> {
   sources: (EvidenceSource & {
     content: string | null;
     status: "available" | "unknown";
   })[];
   mode: "replay";
 }
-export interface EvidenceRequest {
+interface EvidenceRequest {
   mode: "replay" | "live";
   packet: unknown;
   allowedHosts: string[];

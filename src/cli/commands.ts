@@ -1,4 +1,3 @@
-import { runCli } from "./index.ts";
 import { createOwnedCase } from "../adapters/create-owned-case.ts";
 import { runOwnedCase, planOwnedCase } from "../adapters/run-owned-case.ts";
 import { collectCaseEvidence } from "../collect-evidence/case.ts";
@@ -6,6 +5,7 @@ import {
   loadCase,
   ConfigurationError,
 } from "../design-comparison/load-case.ts";
+import { inspectRepository } from "../inspect-repository/index.ts";
 import { writeReport } from "../prepare-repair/saved-run.ts";
 import { packageRun } from "../prepare-repair/package.ts";
 import { HARNESS_UPGRADE_CASES } from "../harnesses/cases.ts";
@@ -37,7 +37,7 @@ Replay uses recorded responses. It is not proof of live model improvement.
 Read report outcomes separately from command exit codes.
 0: completed operation; 1: failed qualification or check;
 2: invalid configuration; 3: blocked authority or budget.
-Live mode requires explicit FIRECRAWL_API_KEY and approved LLM spend caps.`);
+Live documentation drift requires FIRECRAWL_API_KEY; comparison runs are replay-only.`);
     return 0;
   }
   if (command === "pr") {
@@ -111,23 +111,13 @@ Live mode requires explicit FIRECRAWL_API_KEY and approved LLM spend caps.`);
     const caseId = options.get("--case");
     const sessionPath = options.get("--session");
     const exitCodeRaw = options.get("--exit-code");
-    if ((caseId && sessionPath) || (!caseId && !sessionPath)) {
-      write(
-        JSON.stringify({
-          error: "Specify exactly one of --case or --session for retro",
-        }),
-      );
-      return 2;
-    }
-    if (caseId && exitCodeRaw !== undefined) {
-      write(
-        JSON.stringify({
-          error: "--exit-code is only valid with --session",
-        }),
-      );
-      return 2;
-    }
+    const invalidRetroTarget =
+      "Specify exactly one of --case or --session for retro";
     if (sessionPath) {
+      if (caseId) {
+        write(JSON.stringify({ error: invalidRetroTarget }));
+        return 2;
+      }
       let parsedExitCode: number | null = null;
       if (exitCodeRaw !== undefined) {
         if (!/^-?\d+$/.test(exitCodeRaw)) {
@@ -155,7 +145,15 @@ Live mode requires explicit FIRECRAWL_API_KEY and approved LLM spend caps.`);
       }
     }
     if (!caseId) {
-      write(JSON.stringify({ error: "--case is required for retro" }));
+      write(JSON.stringify({ error: invalidRetroTarget }));
+      return 2;
+    }
+    if (exitCodeRaw !== undefined) {
+      write(
+        JSON.stringify({
+          error: "--exit-code is only valid with --session",
+        }),
+      );
       return 2;
     }
     try {
@@ -195,7 +193,7 @@ Live mode requires explicit FIRECRAWL_API_KEY and approved LLM spend caps.`);
     const options = new Map<string, string>();
     for (let i = 0; i < rest.length; i += 2) {
       if (
-        !rest[i]?.startsWith("--") ||
+        !["--url", "--tag", "--query"].includes(rest[i]) ||
         !rest[i + 1] ||
         rest[i + 1].startsWith("--") ||
         options.has(rest[i])
@@ -244,9 +242,19 @@ Live mode requires explicit FIRECRAWL_API_KEY and approved LLM spend caps.`);
     }
   }
   if (
-    !["demo", "run", "evidence", "report", "package", "plan"].includes(command)
-  )
-    return runCli(args, write);
+    ![
+      "inspect",
+      "demo",
+      "run",
+      "evidence",
+      "report",
+      "package",
+      "plan",
+    ].includes(command)
+  ) {
+    write(JSON.stringify({ error: "Unknown command" }));
+    return 2;
+  }
   const options = new Map<string, string>();
   for (let i = 0; i < rest.length; i += 2) {
     if (
@@ -261,20 +269,41 @@ Live mode requires explicit FIRECRAWL_API_KEY and approved LLM spend caps.`);
     options.set(rest[i], rest[i + 1]);
   }
   const allowed =
-    command === "plan"
-      ? ["--case"]
-      : command === "package"
-        ? ["--run", "--out"]
-        : command === "report"
-          ? ["--run"]
-          : command === "demo"
-            ? ["--out"]
-            : command === "evidence"
-              ? ["--case", "--mode"]
-              : ["--case", "--mode", "--out"];
+    command === "inspect"
+      ? ["--repo", "--ref"]
+      : command === "plan"
+        ? ["--case"]
+        : command === "package"
+          ? ["--run", "--out"]
+          : command === "report"
+            ? ["--run"]
+            : command === "demo"
+              ? ["--out"]
+              : command === "evidence"
+                ? ["--case", "--mode"]
+                : ["--case", "--mode", "--out"];
   if ([...options.keys()].some((k) => !allowed.includes(k))) {
     write(JSON.stringify({ error: "Unknown option" }));
     return 2;
+  }
+  if (command === "inspect") {
+    const repo = options.get("--repo");
+    const ref = options.get("--ref");
+    if (!repo || !ref) {
+      write(JSON.stringify({ error: "--repo and --ref are required" }));
+      return 2;
+    }
+    try {
+      write(JSON.stringify(inspectRepository({ repo, ref }), null, 2));
+      return 0;
+    } catch (error) {
+      write(
+        JSON.stringify({
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      );
+      return 1;
+    }
   }
   if (command === "plan") {
     const folder = options.get("--case");

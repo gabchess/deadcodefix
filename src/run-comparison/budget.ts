@@ -1,4 +1,4 @@
-export interface BudgetPolicy {
+interface BudgetPolicy {
   approvalId: string;
   totalCapMicros: number;
   attemptCapMicros: number;
@@ -6,14 +6,14 @@ export interface BudgetPolicy {
   inputTokens: number;
   outputTokens: number;
 }
-export interface Reservation {
+interface Reservation {
   callId: string;
   attemptId: string;
   maxMicros: number;
   inputTokens: number;
   outputTokens: number;
 }
-export type BudgetEvent =
+type BudgetEvent =
   | { kind: "reserved"; request: Reservation }
   | { kind: "reconciled"; callId: string; chargedMicros: number | null };
 

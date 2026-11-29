@@ -7,8 +7,8 @@ import {
   type FixtureVerifier,
   type VerificationReceipt,
 } from "../verify-artifacts/index.ts";
-export type Phase = "smoke" | "pilot" | "main";
-export interface WorkerInput {
+type Phase = "smoke" | "pilot" | "main";
+interface WorkerInput {
   id: string;
   phase: Phase;
   arm: ArmId;
@@ -20,11 +20,11 @@ export interface WorkerInput {
   model: ExperimentSpec["arms"][number]["model"];
   limits: ExperimentSpec["limits"];
 }
-export interface AttemptControl {
+interface AttemptControl {
   signal: AbortSignal;
   deadline: number;
 }
-export type WorkerExecutor = (
+type WorkerExecutor = (
   input: WorkerInput,
   control: AttemptControl,
 ) => Promise<ReplayResult>;
@@ -55,7 +55,7 @@ export interface RunReceipt {
   caseId: string;
   attempts: RunAttempt[];
 }
-export interface RunJournal {
+interface RunJournal {
   readRaw?(ref: import("./store.ts").RawReference): string;
   getRunDeadline?(durationMs: number): number;
   saveRaw?(text: string): import("./store.ts").RawReference;

@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.18.0"
   },
   "bin": {
     "deadcodefix": "./src/cli/main.ts"
@@ -19,9 +19,7 @@
     "@ai-sdk/openai": "^3.0.0",
     "@ai-sdk/openai-compatible": "^2.0.0",
     "ai": "^6.0.0",
-    "dotenv": "^17.0.0",
     "firecrawl": "^4.54.0",
-    "firecrawl-aisdk": "^0.13.1",
     "zod": "^4.0.0"
   },
   "devDependencies": {

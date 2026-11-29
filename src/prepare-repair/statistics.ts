@@ -1,7 +1,7 @@
 import type { ExperimentSpec } from "../design-comparison/contracts.ts";
 import { validateExperiment } from "../design-comparison/schema.ts";
 import type { RunReceipt } from "../run-comparison/index.ts";
-export interface ArmSummary {
+interface ArmSummary {
   planned: number;
   pass: number;
   fail: number;

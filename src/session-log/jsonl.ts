@@ -2,31 +2,31 @@ import { createHash } from "node:crypto";
 import { closeSync, fstatSync, lstatSync, openSync, readSync } from "node:fs";
 import { resolve } from "node:path";
 
-export const MAX_SESSION_BYTES = 16 * 1024 * 1024;
+const MAX_SESSION_BYTES = 16 * 1024 * 1024;
 
 const sha256 = (text: string): string =>
   createHash("sha256").update(text, "utf8").digest("hex");
 
-export interface SessionWarning {
+interface SessionWarning {
   lineNumber: number;
   reason: string;
   rawSha256: string;
   rawLength: number;
 }
 
-export interface UnifiedAgentEvent {
+interface UnifiedAgentEvent {
   type: string;
   data: Record<string, unknown>;
   [key: string]: unknown;
 }
 
-export interface ParsedSessionRecord {
+interface ParsedSessionRecord {
   lineNumber: number;
   event: UnifiedAgentEvent;
   sha256: string;
 }
 
-export interface ParsedAgentSession {
+interface ParsedAgentSession {
   schemaVersion: 1;
   specification: "gh-aw-unified-agent-session-v1";
   totalLines: number;
@@ -35,7 +35,7 @@ export interface ParsedAgentSession {
   rawSha256: string;
 }
 
-export interface PrivateExecutionRecord {
+interface PrivateExecutionRecord {
   stdout: string;
   stderr: string;
   exitCode: number | null;
@@ -44,7 +44,7 @@ export interface PrivateExecutionRecord {
   recordedAt: string;
 }
 
-export interface SessionPublicationGateResult {
+interface SessionPublicationGateResult {
   schemaVersion: 1;
   specification: "gh-aw-unified-agent-session-v1";
   publicationGate: "allowed" | "blocked";

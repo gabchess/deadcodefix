@@ -9,7 +9,7 @@ const sha256 = (text: string): string =>
 const MAX_RETAINED_BYTES = 2 * 1024 * 1024;
 const MAX_PAGES_PER_RUN = 20;
 
-export const BreakingChangeItemSchema = z.object({
+const BreakingChangeItemSchema = z.object({
   symbol: z.string(),
   changeKind: z.enum([
     "renamed",
@@ -22,16 +22,16 @@ export const BreakingChangeItemSchema = z.object({
   migrationAction: z.string(),
 });
 
-export const DocDriftExtractionSchema = z.object({
+const DocDriftExtractionSchema = z.object({
   sdkOrHarness: z.string(),
   versionRange: z.string(),
   breakingChanges: z.array(BreakingChangeItemSchema),
   obsoleteWorkarounds: z.array(z.string()),
 });
 
-export type DocDriftExtraction = z.infer<typeof DocDriftExtractionSchema>;
+type DocDriftExtraction = z.infer<typeof DocDriftExtractionSchema>;
 
-export const ChangeTrackingResultSchema = z.object({
+const ChangeTrackingResultSchema = z.object({
   previousScrapeAt: z.string().nullable().optional(),
   changeStatus: z.enum(["new", "same", "changed", "removed"]),
   visibility: z.enum(["visible", "hidden"]).optional(),
@@ -51,7 +51,7 @@ export const ChangeTrackingResultSchema = z.object({
     .optional(),
 });
 
-export interface DocDriftReceipt {
+interface DocDriftReceipt {
   schemaVersion: 1;
   url: string;
   finalUrl: string;
@@ -68,7 +68,7 @@ export interface DocDriftReceipt {
   extraction: DocDriftExtraction | null;
 }
 
-export interface DeveloperDriftHit {
+interface DeveloperDriftHit {
   id: string;
   kind: "doc" | "issue" | "pull_request" | "readme" | "web";
   url: string;
@@ -80,14 +80,14 @@ export interface DeveloperDriftHit {
   sha256: string;
 }
 
-export interface SiteMapReceipt {
+interface SiteMapReceipt {
   baseUrl: string;
   retrievedAt: string;
   matchedUrls: string[];
   sha256: string;
 }
 
-export interface FirecrawlEvidenceBundle {
+interface FirecrawlEvidenceBundle {
   schemaVersion: 1;
   bundleId: string;
   caseId: string;
@@ -172,7 +172,7 @@ export function assertSafePublicUrl(
   return parsed;
 }
 
-export const DRIFT_JSON_SCHEMA: Record<string, unknown> = {
+const DRIFT_JSON_SCHEMA: Record<string, unknown> = {
   type: "object",
   properties: {
     sdkOrHarness: { type: "string" },
