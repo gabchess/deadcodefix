@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { validateRepair } from "../src/design-comparison/repair.ts";
 const patch =
   "diff --git a/harness.ts b/harness.ts\n--- a/harness.ts\n+++ b/harness.ts\n@@ -1 +1 @@\n-old\n+new\n";
-export const repairFixture = () => ({
+const repairFixture = () => ({
   baseSHA: "a".repeat(40),
   patchSha256: createHash("sha256").update(patch).digest("hex"),
   expectedResultTreeHash: "b".repeat(40),

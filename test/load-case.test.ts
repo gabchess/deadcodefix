@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ownedCase } from "./fixtures/owned-case.ts";
 import { loadCase } from "../src/design-comparison/load-case.ts";
-import { runCli } from "../src/cli/index.ts";
-test("pins case bytes and the repair result before reporting a validated plan", () => {
+import { runCommands } from "../src/cli/commands.ts";
+test("pins case bytes and the repair result before reporting a validated plan", async () => {
   const folder = mkdtempSync(join(tmpdir(), "deadcodefix-case-"));
   try {
     const fixture = ownedCase(folder);
@@ -25,10 +25,7 @@ test("pins case bytes and the repair result before reporting a validated plan", 
       const original = readFileSync(join(folder, name));
       writeFileSync(join(folder, name), "tampered");
       assert.throws(() => loadCase(folder), /hash mismatch/);
-      assert.equal(
-        runCli(["plan", "--case", folder], () => {}),
-        2,
-      );
+      assert.equal(await runCommands(["plan", "--case", folder], () => {}), 2);
       writeFileSync(join(folder, name), original);
     }
   } finally {

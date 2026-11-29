@@ -4,17 +4,17 @@ import {
   type HarnessUpgradeCase,
 } from "../harnesses/cases.ts";
 
-export type MergeDoor = "Two-way" | "One-way";
-export type BlastRadius = "Small" | "Medium" | "Large";
+type MergeDoor = "Two-way" | "One-way";
+type BlastRadius = "Small" | "Medium" | "Large";
 
-export interface MergeDangerAssessment {
+interface MergeDangerAssessment {
   door: MergeDoor;
   blastRadius: BlastRadius;
   rationale: string;
   reviewPriority: string;
 }
 
-export interface PrDraftBundle {
+interface PrDraftBundle {
   schemaVersion: 1;
   mode: "dry-run";
   evidenceMode: "replay";
@@ -31,14 +31,14 @@ export interface PrDraftBundle {
   draftSha256: string;
 }
 
-export type RetroCategory =
+type RetroCategory =
   | "coding-standards"
   | "agents-md-pruning"
   | "automated-checks"
   | "tool-economy"
   | "navigation";
 
-export interface RetroRecommendation {
+interface RetroRecommendation {
   category: RetroCategory;
   action:
     | "add-check"
@@ -51,7 +51,7 @@ export interface RetroRecommendation {
   targetFile: string;
 }
 
-export interface RetroReport {
+interface RetroReport {
   schemaVersion: 1;
   mode: "replay";
   verificationKind: HarnessUpgradeCase["verificationKind"];
@@ -68,7 +68,7 @@ const SAFE_REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const sha256 = (text: string): string =>
   createHash("sha256").update(text, "utf8").digest("hex");
 
-export function getHarnessCaseById(caseId: string): HarnessUpgradeCase {
+function getHarnessCaseById(caseId: string): HarnessUpgradeCase {
   const found = HARNESS_UPGRADE_CASES.find((c) => c.id === caseId);
   if (!found) {
     const valid = HARNESS_UPGRADE_CASES.map((c) => c.id).join(", ");
@@ -87,9 +87,7 @@ export function validateRepoSlug(repo: string): string {
   return trimmed;
 }
 
-export function assessMergeDanger(
-  item: HarnessUpgradeCase,
-): MergeDangerAssessment {
+function assessMergeDanger(item: HarnessUpgradeCase): MergeDangerAssessment {
   const hasSecurityCheck = item.checks.some((c) => c.category === "security");
   const isDocsOnly = item.patchFilePath.endsWith(".md");
 

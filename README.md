@@ -12,17 +12,17 @@ When a model or AI SDK upgrades, teams accumulate two expensive problems:
 - **Firecrawl Change Tracking (`modes: ["git-diff", "json"]`):** detects exact doc & schema drift in official SDK/model migration guides.
 - **Firecrawl Developer Index (`POST /v2/search/developer`):** searches primary GitHub issues, merged PRs, READMEs, and agent-skill files (`skills="only"`) with verbatim markdown passages.
 - **Firecrawl Map + Structured Scrape:** discovers migration surfaces and freezes SHA-256-hashed `EvidencePacket` bundles.
-- **Multi-Provider LLM Router:** Vercel AI Gateway primary → OpenAI direct fallback → OpenRouter fallback, with hard USD spend caps.
-- **Isolated B-vs-C Supervisor Verification:** proves the upgrade passes, legacy compatibility is preserved, adversarial injections are blocked, and dead workarounds are safe to delete.
+- **Multi-Provider LLM Evaluation:** the Web Studio tries Vercel AI Gateway → OpenAI direct → OpenRouter. Web evaluations are separate from the offline comparison and its budget ledger.
+- **Isolated B-vs-C Supervisor Verification:** runs the owned fixture's checks against replayed responses. Replay results do not establish that a live model upgrade or an unrelated harness will pass.
 
 ---
 
 ## Quick Start (CLI)
 
-Requires Node.js 22+ and Git.
+Requires Node.js 22.18 or later in the 22.x line, or Node.js 24 and later, plus Git.
 
 ```bash
-npm install
+npm ci
 npm test
 npm run check
 ```
@@ -40,7 +40,7 @@ node src/cli/main.ts pr --case pi-sdk-tool-upgrade --dry-run --repo gabchess/dea
 node src/cli/main.ts retro --case pi-sdk-tool-upgrade
 ```
 
-Run a live Firecrawl documentation drift + Developer Index scan (set `FIRECRAWL_API_KEY` in `.env.local`):
+Run a live Firecrawl documentation drift + Developer Index scan (set `FIRECRAWL_API_KEY` in `.env.local`). This retrieves evidence; `run` and `evidence` only support replay:
 
 ```bash
 node src/cli/main.ts drift --url https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0 --tag ai-sdk-v6 --query "ai sdk tool inputSchema pi coding agent"
@@ -49,7 +49,7 @@ node src/cli/main.ts drift --url https://ai-sdk.dev/docs/migration-guides/migrat
 Run the zero-key reproducible offline replay pipeline:
 
 ```bash
-mkdir artifacts
+mkdir -p artifacts
 node src/cli/main.ts demo --out artifacts/case
 node src/cli/main.ts evidence --case artifacts/case --mode replay
 node src/cli/main.ts run --case artifacts/case --mode replay --out artifacts/run
@@ -60,13 +60,17 @@ node src/cli/main.ts report --run artifacts/run
 
 ## Interactive Web App (`web/`)
 
-The Next.js Evidence Inspector & Live Firecrawl Drift Studio lives in `web/` and deploys directly to Vercel so judges can inspect every case, diff, verifier receipt, and run live Firecrawl Developer Index & Change Tracking scans with zero local installation.
+The [live Hack Brasil demo](https://deadcodefix.vercel.app) is deployed manually; pushes and merges to `main` do not trigger a Vercel deployment.
+
+This repo contains the original Next.js Studio, which shows the built-in demo cases, diffs, and verifier checks. For a local instance, start it from `web/`. Add `FIRECRAWL_API_KEY` to `web/.env.local` to enable live Firecrawl scans; live LLM evaluation also requires provider credentials (see [`.env.example`](.env.example)).
 
 ```bash
 cd web
-npm install
+npm ci
 npm run dev
 ```
+
+Run `npm run build` from `web/` to verify the production build.
 
 ---
 
@@ -75,7 +79,7 @@ npm run dev
 | Path                      | Responsibility                                                                                                        |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `src/firecrawl/`          | Firecrawl v2 Change Tracking (`git-diff` + `json`), Developer Index (`passages` + `skills="only"`), Map, SSRF guard   |
-| `src/llm/`                | Multi-provider LLM router (Vercel AI Gateway → OpenAI → OpenRouter) with hard USD budget caps                         |
+| `src/llm/`                | Test-covered LLM fallback and budget-estimation prototype, not wired into the CLI or Web Studio                       |
 | `src/harnesses/`          | Real OSS harness upgrade & sediment-pruning cases (Pi / `pi-pstack`, Software Factories `CODING_STANDARDS.md`)        |
 | `src/inspect-repository/` | Read-only Git object & tree pinning without executing target hooks                                                    |
 | `src/collect-evidence/`   | Frozen SHA-256 `EvidencePacket` validation                                                                            |

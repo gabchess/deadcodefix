@@ -5,14 +5,14 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 
 export type ProviderName = "vercel-ai-gateway" | "openai" | "openrouter";
 
-export interface RouterCredentials {
+interface RouterCredentials {
   vercelGatewayApiKey?: string;
   vercelOidcToken?: string;
   openaiApiKey?: string;
   openrouterApiKey?: string;
 }
 
-export interface RouterCallRequest {
+interface RouterCallRequest {
   /** Verified Vercel AI Gateway model slug, e.g. "openai/gpt-5-mini" or "anthropic/claude-sonnet-5.5" */
   modelId: string;
   system?: string;
@@ -23,12 +23,12 @@ export interface RouterCallRequest {
   spentUsdSoFar?: number;
 }
 
-export interface ProviderAttemptError {
+interface ProviderAttemptError {
   provider: ProviderName;
   message: string;
 }
 
-export interface RouterCallReceipt {
+interface RouterCallReceipt {
   status: "completed" | "blocked" | "failed";
   providerUsed: ProviderName | null;
   modelId: string;
@@ -44,7 +44,7 @@ export interface RouterCallReceipt {
   blockReason?: string;
 }
 
-export type TextGeneratorFn = (input: {
+type TextGeneratorFn = (input: {
   provider: ProviderName;
   model: LanguageModel | string;
   system?: string;

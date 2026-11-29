@@ -12,8 +12,8 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { inspectRepository } from "../src/inspect-repository/index.ts";
-import { runCli } from "../src/cli/index.ts";
-test("pins tracked content without running repository scripts", () => {
+import { runCommands } from "../src/cli/commands.ts";
+test("pins tracked content without running repository scripts", async () => {
   const repo = mkdtempSync(join(tmpdir(), "deadcodefix-inspect-"));
   const git = (...args: string[]) =>
     execFileSync(
@@ -52,7 +52,7 @@ test("pins tracked content without running repository scripts", () => {
     assert.equal(result.repoSHA, sha);
     const output: string[] = [];
     assert.equal(
-      runCli(["inspect", "--repo", repo, "--ref", sha], (line) =>
+      await runCommands(["inspect", "--repo", repo, "--ref", sha], (line) =>
         output.push(line),
       ),
       0,

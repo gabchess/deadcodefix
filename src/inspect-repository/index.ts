@@ -21,7 +21,7 @@ function matchesCleanWorkingFile(blob: Buffer, current: Buffer): boolean {
   return crlf.equals(current);
 }
 
-export interface RepositorySnapshot {
+interface RepositorySnapshot {
   repoSHA: string;
   files: { path: string; sha256: string }[];
   candidates: { path: string; reason: string }[];

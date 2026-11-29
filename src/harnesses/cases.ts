@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-export interface HarnessCheckResult {
+interface HarnessCheckResult {
   id: string;
   label: string;
   category: "upgrade" | "legacy-compat" | "security" | "bloat-pruning";
@@ -11,7 +11,7 @@ export interface HarnessCheckResult {
   observationSha256: string;
 }
 
-export interface FirecrawlDriftSnapshot {
+interface FirecrawlDriftSnapshot {
   sourceUrl: string;
   tag: string;
   changeStatus: "changed" | "new" | "same";

@@ -18,7 +18,7 @@ export interface FixtureVerifier {
   maxBytes: number;
   persistObservation?: (value: VerifierObservation) => RawReference;
 }
-export interface VerifierObservation {
+interface VerifierObservation {
   checkId: string;
   artifactHash: string;
   verifierHash: string | null;

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { inspectRepository } from "../inspect-repository/index.ts";
 import { validateRepair, safeRepairPath } from "./repair.ts";
 import type { RepairManifest } from "./repair.ts";
-export interface PreparedRepair {
+interface PreparedRepair {
   treeHash: string;
   files: { path: string; mode: string; content: Buffer }[];
 }

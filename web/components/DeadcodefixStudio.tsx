@@ -1215,21 +1215,16 @@ export default function DeadcodefixStudio() {
 
                   {/* Software Factory Retro Card */}
                   <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-5">
-                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <h3 className="flex items-center gap-2 text-base font-semibold text-white">
-                          <RefreshCw className="h-4 w-4 text-orange-400" />
-                          Software Factory Retrospective (deadcodefix retro --case{" "}
-                          {currentCase.id})
-                        </h3>
-                        <p className="mt-0.5 text-xs text-slate-400">
-                          &ldquo;Never leave the same review comment twice&rdquo; — feeds every
-                          upgrade lesson back into the agent&apos;s environment across 5 categories.
-                        </p>
-                      </div>
-                      <span className="rounded bg-orange-500/15 px-2.5 py-1 font-mono text-[11px] text-orange-300">
-                        .agents/skills/deadcodefix-retro
-                      </span>
+                    <div className="mb-4">
+                      <h3 className="flex items-center gap-2 text-base font-semibold text-white">
+                        <RefreshCw className="h-4 w-4 text-orange-400" />
+                        Software Factory Retrospective (deadcodefix retro --case{" "}
+                        {currentCase.id})
+                      </h3>
+                      <p className="mt-0.5 text-xs text-slate-400">
+                        &ldquo;Never leave the same review comment twice&rdquo; — feeds every
+                        upgrade lesson back into the agent&apos;s environment across 5 categories.
+                      </p>
                     </div>
 
                     <div className="grid gap-3 md:grid-cols-2">

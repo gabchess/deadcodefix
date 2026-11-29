@@ -3,7 +3,7 @@ import { isIP } from "node:net";
 import { Firecrawl } from "firecrawl";
 import { z } from "zod";
 
-export function sha256Hex(text: string): string {
+function sha256Hex(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
@@ -11,7 +11,7 @@ function cleanSecret(value: string | undefined): string {
   return value ? value.replace(/[^\x21-\x7e]/g, "").trim() : "";
 }
 
-export function assertSafePublicUrl(rawUrl: string): URL {
+function assertSafePublicUrl(rawUrl: string): URL {
   let parsed: URL;
   try {
     parsed = new URL(rawUrl);
@@ -49,7 +49,7 @@ export const DeveloperSearchRequestSchema = z.object({
   byokApiKey: z.string().trim().max(200).optional(),
 });
 
-export interface DeveloperSearchHit {
+interface DeveloperSearchHit {
   id: string;
   kind: "doc" | "issue" | "pull_request" | "readme" | "web";
   url: string;

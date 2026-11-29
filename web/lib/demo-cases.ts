@@ -1,4 +1,4 @@
-export interface VerifierCheck {
+interface VerifierCheck {
   id: string;
   label: string;
   category: "upgrade" | "legacy-compat" | "security" | "bloat-pruning";

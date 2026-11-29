@@ -33,9 +33,8 @@ Detecting SDK drift and verifying a `repair.patch` is only half the maintenance 
   5. `navigation` (exact file pointers so future agents locate adapters & tests in one hop)
 - Outputs both structured JSON (`RetroReport` with `reportSha256`, `mode: "replay"`) and copy-paste Markdown.
 
-### 2.3 Portable Agent Skills & Web Studio Surface
+### 2.3 Web Studio Surface
 
-- Ship `.agents/skills/deadcodefix-pr/SKILL.md` and `.agents/skills/deadcodefix-retro/SKILL.md` inside the repository.
 - Add **Tab 5 (`5. PR & Retro Generator`)** to the hosted Next.js Web Studio (`https://deadcodefix.vercel.app`) so judges can inspect the exact `/pr` draft (with `Merge Danger` Door + Blast Radius + one-click Copy Markdown) and `/retro` environment upgrades for every case without installing anything.
 
 ## 3. Acceptance Criteria (TDD)
