@@ -60,7 +60,9 @@ node src/cli/main.ts report --run artifacts/run
 
 ## Interactive Web App (`web/`)
 
-The [Next.js Studio](https://deadcodefix.vercel.app) shows the built-in demo cases, diffs, and verifier checks. For a local instance, start it from `web/`. Add `FIRECRAWL_API_KEY` to `web/.env.local` to enable live Firecrawl scans; live LLM evaluation also requires provider credentials (see [`.env.example`](.env.example)).
+The [live Hack Brasil demo](https://deadcodefix.vercel.app) is deployed manually; pushes and merges to `main` do not trigger a Vercel deployment.
+
+This repo contains the original Next.js Studio, which shows the built-in demo cases, diffs, and verifier checks. For a local instance, start it from `web/`. Add `FIRECRAWL_API_KEY` to `web/.env.local` to enable live Firecrawl scans; live LLM evaluation also requires provider credentials (see [`.env.example`](.env.example)).
 
 ```bash
 cd web
